@@ -1,15 +1,21 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using Microsoft.IdentityModel.Tokens;
 
 namespace MyApp.Services;
 public class AuthService : IAuthService
 {
     private readonly AppDbContext _db;
     private readonly PasswordHasher<User> _passwordHasher;
+    private IConfiguration _configuration;
 
-    public AuthService(AppDbContext db)
+    public AuthService(AppDbContext db, IConfiguration configuration)
     {
         _db = db;
+        _configuration = configuration;
         _passwordHasher = new PasswordHasher<User>();
     }
 
@@ -33,12 +39,12 @@ public class AuthService : IAuthService
         await _db.SaveChangesAsync();
     }
 
-    public async Task<bool> LoginAsync(LoginDto dto)
+    public async Task<string> LoginAsync(LoginDto dto)
     {
         var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
 
         if (user == null)
-            return false;
+            throw new Exception("Invalid email or password");
 
         var result = _passwordHasher.VerifyHashedPassword(
             user,
@@ -46,6 +52,42 @@ public class AuthService : IAuthService
             dto.Password
         );
 
-        return result == PasswordVerificationResult.Success;
+        if (result != PasswordVerificationResult.Success)
+            throw new Exception("Invalid email or password");
+
+        return GenerateToken(user);
+    }
+
+    private string GenerateToken (User user)
+    {
+        var claims = new List<Claim>
+        {
+            new Claim(JwtRegisteredClaimNames.Sub, user.Id.ToString()),
+            new Claim(JwtRegisteredClaimNames.Email, user.Email),
+            new Claim(JwtRegisteredClaimNames.GivenName, user.FirstName),
+            new Claim(JwtRegisteredClaimNames.FamilyName, user.LastName),
+            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+        };
+
+        var key = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!)
+        );
+
+        var credentials = new SigningCredentials(
+            key,
+            SecurityAlgorithms.HmacSha256
+        );
+
+        var token = new JwtSecurityToken(
+            issuer: _configuration["Jwt:Issuer"],
+            audience: _configuration["Jwt:Audience"],
+            claims: claims,
+            expires: DateTime.UtcNow.AddMinutes(
+                Convert.ToDouble(_configuration["Jwt:ExpiryMinutes"])
+            ),
+            signingCredentials: credentials
+        );
+
+        return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }

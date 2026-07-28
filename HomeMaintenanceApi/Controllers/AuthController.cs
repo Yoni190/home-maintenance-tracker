@@ -36,20 +36,19 @@ namespace MyApp.Controllers
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
-            var success = await _authService.LoginAsync(dto);
+            try {
+                var token = await _authService.LoginAsync(dto);
 
-            if(!success)
-            {
+                return Ok(new
+                {
+                    token = token
+                });
+            } catch (Exception ex) {
                 return Unauthorized(new
                 {
-                    message = "Invalid email or password."
+                    message = ex.Message
                 });
             }
-
-            return Ok(new
-            {
-                message = "Login successful."
-            });
         }
     }
 }
