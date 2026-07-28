@@ -1,5 +1,6 @@
 using Scalar.AspNetCore;
 using Microsoft.EntityFrameworkCore;
+using MyApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("NamedConnection"))
     .UseSnakeCaseNamingConvention());
+
+
+builder.Services.AddScoped<IAuthService, AuthService>();
 
 var app = builder.Build();
 

@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
+namespace MyApp.Services;
 public class AuthService : IAuthService
 {
     private readonly AppDbContext _db;
@@ -30,5 +31,21 @@ public class AuthService : IAuthService
 
         _db.Users.Add(user);
         await _db.SaveChangesAsync();
+    }
+
+    public async Task<bool> LoginAsync(LoginDto dto)
+    {
+        var user = await _db.Users.FirstOrDefaultAsync(u => u.Email == dto.Email);
+
+        if (user == null)
+            return false;
+
+        var result = _passwordHasher.VerifyHashedPassword(
+            user,
+            user.PasswordHashed,
+            dto.Password
+        );
+
+        return result == PasswordVerificationResult.Success;
     }
 }
