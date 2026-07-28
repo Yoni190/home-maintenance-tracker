@@ -52,6 +52,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseAuthentications();
+
 app.UseAuthorization();
 
 app.MapControllers();
