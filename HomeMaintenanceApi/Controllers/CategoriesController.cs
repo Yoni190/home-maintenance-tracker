@@ -15,12 +15,30 @@ namespace MyApp.Namespace
             _categoriesService = categoriesService;
         }
 
-        [HttpGet()]
+        [HttpGet]
         public async Task<IActionResult> GetCategories()
         {
             var categories = await _categoriesService.GetAllAsync();
 
             return Ok(categories);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateCategory(CreateCategoryDto dto)
+        {
+            try {
+                await _categoriesService.CreateAsync(dto);
+
+                return Ok(new
+                {
+                    message = "Category created successfully."
+                });
+            } catch (Exception ex) {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
         }
     }
 }

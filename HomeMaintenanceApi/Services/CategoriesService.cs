@@ -14,4 +14,20 @@ public class CategoriesService : ICategoriesService
     {
         return await _db.Categories.ToListAsync();
     }
+
+    public async Task CreateAsync(CreateCategoryDto dto)
+    {
+        var categoryExists = await _db.Categories.AnyAsync(c => c.Name == dto.Name);
+
+        if(categoryExists)
+            throw new Exception("Category already exists");
+
+        var category = new Category
+        {
+            Name = dto.Name
+        };
+
+        _db.Categories.Add(category);
+        await _db.SaveChangesAsync();
+    }
 }
