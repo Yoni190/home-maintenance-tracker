@@ -1,0 +1,6 @@
+@HomeMaintenanceApi_HostAddress = http://localhost:5125
+
+GET {{HomeMaintenanceApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
