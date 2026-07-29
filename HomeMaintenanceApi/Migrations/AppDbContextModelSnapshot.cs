@@ -57,6 +57,10 @@ namespace HomeMaintenanceApi.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("integer")
+                        .HasColumnName("category_id");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("text")
@@ -85,6 +89,9 @@ namespace HomeMaintenanceApi.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_maintenance_items");
+
+                    b.HasIndex("CategoryId")
+                        .HasDatabaseName("ix_maintenance_items_category_id");
 
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_maintenance_items_user_id");
@@ -141,12 +148,21 @@ namespace HomeMaintenanceApi.Migrations
 
             modelBuilder.Entity("MaintenanceItem", b =>
                 {
+                    b.HasOne("Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_maintenance_items_categories_category_id");
+
                     b.HasOne("User", "User")
                         .WithMany("MaintenanceItems")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("fk_maintenance_items_users_user_id");
+
+                    b.Navigation("Category");
 
                     b.Navigation("User");
                 });
