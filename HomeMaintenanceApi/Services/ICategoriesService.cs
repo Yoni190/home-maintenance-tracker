@@ -2,6 +2,6 @@ namespace MyApp.Services;
 
 public interface ICategoriesService
 {
-    Task<IEnumerable<Category>> GetAllAsync();
+    Task<IEnumerable<Category>> GetAllAsync(int userId);
     Task CreateAsync(CreateCategoryDto dto);
 }

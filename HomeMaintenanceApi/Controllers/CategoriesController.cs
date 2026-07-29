@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyApp.Services;
 using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
 
 namespace MyApp.Namespace
 {
@@ -20,7 +21,8 @@ namespace MyApp.Namespace
         [HttpGet]
         public async Task<IActionResult> GetCategories()
         {
-            var categories = await _categoriesService.GetAllAsync();
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+            var categories = await _categoriesService.GetAllAsync(userId);
 
             return Ok(categories);
         }

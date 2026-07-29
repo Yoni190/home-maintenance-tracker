@@ -10,9 +10,11 @@ public class CategoriesService : ICategoriesService
         _db = db;
     }
 
-    public async Task<IEnumerable<Category>> GetAllAsync()
+    public async Task<IEnumerable<Category>> GetAllAsync(int userId)
     {
-        return await _db.Categories.ToListAsync();
+        return await _db.Categories
+                    .Where(c => c.UserId == userId)
+                    .ToListAsync();
     }
 
     public async Task CreateAsync(CreateCategoryDto dto)
