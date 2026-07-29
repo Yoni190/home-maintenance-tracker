@@ -70,11 +70,11 @@ namespace HomeMaintenanceApi.Migrations
                         .HasColumnType("integer")
                         .HasColumnName("frequency_days");
 
-                    b.Property<DateTime>("LastCompleted")
+                    b.Property<DateTime?>("LastCompleted")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("last_completed");
 
-                    b.Property<DateTime>("NextDue")
+                    b.Property<DateTime?>("NextDue")
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("next_due");
 

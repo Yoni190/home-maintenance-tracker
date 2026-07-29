@@ -35,7 +35,9 @@ public class MaintenanceItemService : IMaintenanceItemService
             Description = dto.Description,
             FrequencyDays = dto.FrequencyDays,
             CategoryId = dto.CategoryId,
-            UserId = userId
+            UserId = userId,
+            LastCompleted = null,
+            NextDue = null
         };
 
         _db.MaintenanceItems.Add(maintenanceItem);
