@@ -26,5 +26,25 @@ namespace MyApp.Namespace
 
             return Ok(maintenanceItems);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> CreateMaintenanceItem(CreateMaintenanceItemDto dto)
+        {
+            try {
+                var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+                await _maintenanceItemService.CreateAsync(dto, userId);
+
+                return Ok(new
+                {
+                    message = "Maintenance item created successfully."
+                });
+            } catch (Exception ex) {
+                return BadRequest(new
+                {
+                    message = ex.Message
+                });
+            }
+        }
     }
 }
