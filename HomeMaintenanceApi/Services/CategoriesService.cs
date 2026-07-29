@@ -17,16 +17,19 @@ public class CategoriesService : ICategoriesService
                     .ToListAsync();
     }
 
-    public async Task CreateAsync(CreateCategoryDto dto)
+    public async Task CreateAsync(CreateCategoryDto dto, int userId)
     {
-        var categoryExists = await _db.Categories.AnyAsync(c => c.Name == dto.Name);
+        var categoryExists = await _db.Categories.AnyAsync(c => 
+            c.UserId == userId &&
+            c.Name == dto.Name);
 
         if(categoryExists)
             throw new Exception("Category already exists");
 
         var category = new Category
         {
-            Name = dto.Name
+            Name = dto.Name,
+            UserId = userId
         };
 
         _db.Categories.Add(category);

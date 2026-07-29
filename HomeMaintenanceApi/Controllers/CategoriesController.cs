@@ -31,7 +31,9 @@ namespace MyApp.Namespace
         public async Task<IActionResult> CreateCategory(CreateCategoryDto dto)
         {
             try {
-                await _categoriesService.CreateAsync(dto);
+                var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+                await _categoriesService.CreateAsync(dto, userId);
 
                 return Ok(new
                 {
