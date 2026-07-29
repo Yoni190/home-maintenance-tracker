@@ -35,8 +35,15 @@ namespace HomeMaintenanceApi.Migrations
                         .HasColumnType("text")
                         .HasColumnName("name");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer")
+                        .HasColumnName("user_id");
+
                     b.HasKey("Id")
                         .HasName("pk_categories");
+
+                    b.HasIndex("UserId")
+                        .HasDatabaseName("ix_categories_user_id");
 
                     b.ToTable("categories", (string)null);
                 });
@@ -120,6 +127,18 @@ namespace HomeMaintenanceApi.Migrations
                     b.ToTable("users", (string)null);
                 });
 
+            modelBuilder.Entity("Category", b =>
+                {
+                    b.HasOne("User", "User")
+                        .WithMany("Categories")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_categories_users_user_id");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("MaintenanceItem", b =>
                 {
                     b.HasOne("User", "User")
@@ -134,6 +153,8 @@ namespace HomeMaintenanceApi.Migrations
 
             modelBuilder.Entity("User", b =>
                 {
+                    b.Navigation("Categories");
+
                     b.Navigation("MaintenanceItems");
                 });
 #pragma warning restore 612, 618
