@@ -5,6 +5,7 @@ public class User
     public string LastName { get; set; }
     public string Email { get; set; }
     public string PasswordHashed { get; set; }
+    public ICollection<Category> Categories { get; set; } = new List<Category>();
 
     public ICollection<MaintenanceItem> MaintenanceItems { get; set; } = new List<MaintenanceItem>();
 }
