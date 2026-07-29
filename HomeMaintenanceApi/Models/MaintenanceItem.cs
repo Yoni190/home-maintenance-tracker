@@ -7,4 +7,7 @@ public class MaintenanceItem
     public DateTime LastCompleted { get; set; }
     public DateTime NextDue { get; set; }
     
+    //Foreign Keys
+    public int UserId { get; set; }
+    public User User { get; set; } = null!;
 }
