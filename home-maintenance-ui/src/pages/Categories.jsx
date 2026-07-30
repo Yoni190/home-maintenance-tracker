@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import categoryService from "../api/categoryService";
+import { Link } from "react-router-dom";
 
 const Categories = () => {
     const [categories, setCategories] = useState([]);
@@ -55,9 +56,9 @@ const Categories = () => {
                     </p>
                 </div>
 
-                <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg transition">
+                <Link to={"/categories/add"} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg transition">
                     + New Category
-                </button>
+                </Link>
 
             </div>
 

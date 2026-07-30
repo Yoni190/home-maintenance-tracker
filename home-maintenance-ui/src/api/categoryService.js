@@ -8,6 +8,11 @@ const categoryService = {
 
     async deleteCategory(id) {
         await axios.delete(`/categories/${id}`)
+    },
+
+    async createCategory(data) {
+        const response = await axios.post("/categories", data);
+        return response.data;
     }
 };
 
