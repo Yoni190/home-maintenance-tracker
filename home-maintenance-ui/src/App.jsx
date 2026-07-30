@@ -7,6 +7,7 @@ import Login from './pages/Login'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './components/ProtectedRoute'
+import MainLayout from './layouts/MainLayout'
 
 
 function App() {
@@ -15,12 +16,14 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
-          } />
         <Route path="/login" element={<Login />} />
+        <Route element={<MainLayout />}>
+          <Route path="/" element={
+            <ProtectedRoute>
+              <Dashboard />
+            </ProtectedRoute>
+            } />
+        </Route>
       </Routes>
     </BrowserRouter>
   )
