@@ -56,7 +56,10 @@ const Categories = () => {
                     </p>
                 </div>
 
-                <Link to={"/categories/add"} className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg transition">
+                <Link
+                    to="/categories/add"
+                    className="bg-[#111827] hover:bg-[#1f2937] text-white px-5 py-2 rounded-lg transition"
+                >
                     + New Category
                 </Link>
 
