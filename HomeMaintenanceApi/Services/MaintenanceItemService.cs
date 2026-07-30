@@ -11,10 +11,21 @@ public class MaintenanceItemService : IMaintenanceItemService
         _db = db;
     }
 
-    public async Task<IEnumerable<MaintenanceItem>> GetAllAsync(int userId)
+    public async Task<IEnumerable<MaintenanceItemDto>> GetAllAsync(int userId)
     {
         return await _db.MaintenanceItems
                     .Where(m => m.UserId == userId)
+                    .Include(m => m.Category)
+                    .Select(m => new MaintenanceItemDto
+                    {
+                        Id = m.Id,
+                        Title = m.Title,
+                        Descritpion = m.Description,
+                        CategoryName = m.Category.Name,
+                        FrequencyDays = m.FrequencyDays,
+                        LastCompleted = m.LastCompleted,
+                        NextDue = m.NextDue
+                    })
                     .ToListAsync();
     }
 
