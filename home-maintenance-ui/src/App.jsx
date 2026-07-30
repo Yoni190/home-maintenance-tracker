@@ -8,8 +8,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './components/ProtectedRoute'
 import MainLayout from './layouts/MainLayout'
-import Categories from './Categories'
 import MaintenanceItems from './pages/MaintenanceItems'
+import Categories from './pages/Categories'
 
 
 function App() {
