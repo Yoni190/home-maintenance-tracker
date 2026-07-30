@@ -70,6 +70,16 @@ namespace MyApp.Namespace
             return NoContent();
         }
 
+        [HttpPost("{id}/complete")]
+        public async Task<IActionResult> Complete(int id)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+            await _maintenanceItemService.CompleteAsync(id, userId);
+
+            return NoContent();
+        }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteMaintenanceItem(int id)
         {

@@ -75,6 +75,22 @@ public class MaintenanceItemService : IMaintenanceItemService
         await _db.SaveChangesAsync();
     }
 
+    public async Task CompleteAsync(int id, int userId)
+    {
+        var item = await _db.MaintenanceItems
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+
+        if (item == null)
+            throw new Exception("Maintenance item not found.");
+
+        var completedAt = DateTime.UtcNow;
+
+        item.LastCompleted = completedAt;
+        item.NextDue = completedAt.AddDays(item.FrequencyDays);
+
+        await _db.SaveChangesAsync();
+    }
+
     public async Task DeleteAsync(int id, int userId)
     {
         var item = await _db.MaintenanceItems
