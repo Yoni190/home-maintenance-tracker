@@ -38,6 +38,7 @@ builder.Services.AddScoped<ICategoriesService, CategoriesService>();
 builder.Services.AddScoped<IMaintenanceItemService, MaintenanceItemService>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
 builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<SubscriptionService>();
 
 builder.Services.Configure<MoyasarSettings>(
     builder.Configuration.GetSection("Moyasar"));
