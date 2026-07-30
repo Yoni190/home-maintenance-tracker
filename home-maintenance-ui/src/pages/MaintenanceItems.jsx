@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import maintenanceService from "../api/maintenanceService";
 import { Link } from "react-router-dom";
+import { FiCheck } from "react-icons/fi";
 
 
 const MaintenanceItems = () => {
@@ -73,6 +74,18 @@ const MaintenanceItems = () => {
             console.error(error)
         }
     }
+
+    const handleComplete = async (id) => {
+        try {
+            await maintenanceService.completeItem(id);
+
+            // Reload the updated item(s)
+            await loadItems();
+
+        } catch (error) {
+            console.error(error);
+        }
+    };
 
     return (
         <div className="p-8">
@@ -202,13 +215,23 @@ const MaintenanceItems = () => {
 
                                         <td className="px-6 py-5">
 
-                                            <div className="flex gap-3">
+                                            <div className="flex items-center gap-3">
+
+                                                <button
+                                                    onClick={() => handleComplete(item.id)}
+                                                    className="flex items-center gap-1 bg-green-600 hover:bg-green-700 text-white px-3 py-1.5 rounded-md text-sm transition"
+                                                >
+                                                    <FiCheck />
+                                                </button>
 
                                                 <button className="text-indigo-600 hover:text-indigo-800">
                                                     Edit
                                                 </button>
 
-                                                <button onClick={() => handleDelete(item.id)} className="text-red-600 hover:text-red-800">
+                                                <button
+                                                    onClick={() => handleDelete(item.id)}
+                                                    className="text-red-600 hover:text-red-800"
+                                                >
                                                     Delete
                                                 </button>
 

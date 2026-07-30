@@ -10,6 +10,9 @@ const maintenanceService = {
     },
     async deleteItem(id) {
         await axios.delete(`/MaintenanceItem/${id}`)
+    },
+    async completeItem(id) {
+        await axios.post(`/MaintenanceItem/${id}/complete`)
     }
 };
 
