@@ -1,35 +1,82 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { useEffect } from "react";
+import subscriptionService from '../api/subscriptionService';
+
 
 
 const Subscribe = () => {
+    const [loading, setLoading] = useState(true);
+    const [subscription, setSubscription] = useState(null);
 
     useEffect(() => {
-
-        window.Moyasar.init({
-            element: ".mysr-form",
-
-            amount: 2900,
-
-            currency: "SAR",
-
-            description: "Home Maintenance Premium",
-
-            publishable_api_key: import.meta.env.VITE_MOYASAR_PUBLIC_KEY,
-
-            callback_url: "http://localhost:5173/payment-success",
-
-            methods: ["creditcard"],
-
-            supported_networks: [
-                "mada",
-                "visa",
-                "mastercard"
-            ]
-        });
-
+        loadSubscription();
     }, []);
 
+    const loadSubscription = async () => {
+        try {
+            const data = await subscriptionService.getStatus();
+            setSubscription(data);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    useEffect(() => {
+            if (loading) return;
+
+            if (subscription?.isSubscribed) return;
+
+            window.Moyasar.init({
+                element: ".mysr-form",
+                amount: 2900,
+                currency: "SAR",
+                description: "Home Maintenance Premium",
+                publishable_api_key: import.meta.env.VITE_MOYASAR_PUBLIC_KEY,
+                callback_url: "http://localhost:5173/payment-success",
+                methods: ["creditcard"],
+                supported_networks: [
+                    "mada",
+                    "visa",
+                    "mastercard"
+                ]
+            });
+
+        }, [loading, subscription]);
+
+        if (loading) {
+            return (
+                <div className="text-center py-20">
+                    Loading...
+                </div>
+            );
+        }
+
+        if (subscription?.isSubscribed) {
+            return (
+                <div className="max-w-xl mx-auto mt-10">
+                    <div className="bg-white rounded-2xl shadow-lg p-8 text-center">
+
+                        <div className="text-6xl mb-4">
+                            ✅
+                        </div>
+
+                        <h1 className="text-3xl font-bold text-green-600">
+                            Premium Active
+                        </h1>
+
+                        <p className="mt-4 text-gray-600">
+                            You already have an active Premium subscription.
+                        </p>
+
+                        <div className="mt-6 inline-block bg-green-100 text-green-700 px-5 py-2 rounded-full">
+                            Expires on{" "}
+                            {new Date(subscription.expiresAt).toLocaleDateString()}
+                        </div>
+
+                    </div>
+                </div>
+            );
+        }
     return (
         <div className="max-w-xl mx-auto mt-10">
 
