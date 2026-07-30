@@ -1,9 +1,125 @@
-import React from 'react'
+import { useEffect, useState } from "react";
+import categoryService from "../api/categoryService";
 
 const Categories = () => {
-  return (
-    <div>Categories</div>
-  )
-}
+    const [categories, setCategories] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-export default Categories
+    useEffect(() => {
+        loadCategories();
+    }, []);
+
+    const loadCategories = async () => {
+        try {
+            const data = await categoryService.getCategories();
+            setCategories(data);
+        } catch (err) {
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    if (loading) {
+        return (
+            <div className="flex justify-center items-center h-96">
+                <p className="text-gray-500 text-lg">Loading categories...</p>
+            </div>
+        );
+    }
+
+    return (
+        <div className="p-8">
+
+            <div className="flex justify-between items-center mb-8">
+
+                <div>
+                    <h1 className="text-3xl font-bold text-gray-800">
+                        Categories
+                    </h1>
+
+                    <p className="text-gray-500 mt-1">
+                        Organize your maintenance items into categories.
+                    </p>
+                </div>
+
+                <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg transition">
+                    + New Category
+                </button>
+
+            </div>
+
+            {
+                categories.length === 0 ? (
+
+                    <div className="bg-white rounded-xl shadow p-12 text-center">
+
+                        <h2 className="text-xl font-semibold text-gray-700">
+                            No Categories
+                        </h2>
+
+                        <p className="text-gray-500 mt-2">
+                            Create your first category to start organizing maintenance items.
+                        </p>
+
+                    </div>
+
+                ) : (
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+                        {
+                            categories.map(category => (
+
+                                <div
+                                    key={category.id}
+                                    className="bg-white rounded-xl shadow hover:shadow-lg transition p-6"
+                                >
+
+                                    <div className="flex justify-between items-start">
+
+                                        <div>
+
+                                            <h2 className="text-xl font-semibold text-gray-800">
+                                                {category.name}
+                                            </h2>
+
+                                            <p className="text-gray-500 mt-3">
+                                                {category.description || "No description provided."}
+                                            </p>
+
+                                        </div>
+
+                                        <span className="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm">
+                                            #{category.id}
+                                        </span>
+
+                                    </div>
+
+                                    <div className="mt-6 flex justify-end gap-3">
+
+                                        <button className="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition">
+                                            Edit
+                                        </button>
+
+                                        <button className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition">
+                                            Delete
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            ))
+                        }
+
+                    </div>
+
+                )
+            }
+
+        </div>
+    );
+};
+
+export default Categories;
