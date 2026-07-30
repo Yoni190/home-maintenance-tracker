@@ -27,6 +27,19 @@ namespace MyApp.Namespace
             return Ok(maintenanceItems);
         }
 
+        [HttpGet("{id}")]
+        public async Task<IActionResult> GetById(int id)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            var item = await _maintenanceItemService.GetByIdAsync(id, userId);
+
+            if(item == null)
+                return NotFound();
+
+            return Ok(item);
+        }
+
         [HttpPost]
         public async Task<IActionResult> CreateMaintenanceItem(CreateMaintenanceItemDto dto)
         {

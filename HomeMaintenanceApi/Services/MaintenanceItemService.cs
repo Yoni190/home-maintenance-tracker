@@ -18,6 +18,13 @@ public class MaintenanceItemService : IMaintenanceItemService
                     .ToListAsync();
     }
 
+    public async Task<MaintenanceItem?> GetByIdAsync(int id, int userId)
+    {
+        return await _db.MaintenanceItems
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+    }
+
     public async Task CreateAsync(CreateMaintenanceItemDto dto, int userId)
     {
         //Check if category belongs to the user
