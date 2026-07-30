@@ -9,6 +9,7 @@ import Dashboard from './pages/Dashboard'
 import ProtectedRoute from './components/ProtectedRoute'
 import MainLayout from './layouts/MainLayout'
 import Categories from './Categories'
+import MaintenanceItems from './pages/MaintenanceItems'
 
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/categories" element={<Categories />} />
+                <Route path="/maintenance-items" element={<MaintenanceItems />} />
             </Route>
         </Route>
       </Routes>
