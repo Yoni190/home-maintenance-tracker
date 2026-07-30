@@ -170,21 +170,15 @@ const MaintenanceItems = () => {
                                         </td>
 
                                         <td className="px-6 py-5">
-                                            {
-                                                new Date(
-                                                    item.lastCompleted
-                                                ).toLocaleDateString()
-                                            }
+                                            {item.lastCompleted
+                                                ? new Date(item.lastCompleted).toLocaleDateString()
+                                                : "-"}
                                         </td>
 
                                         <td className="px-6 py-5">
-
-                                            {
-                                                new Date(
-                                                    item.nextDue
-                                                ).toLocaleDateString()
-                                            }
-
+                                            {item.nextDue
+                                                ? new Date(item.nextDue).toLocaleDateString()
+                                                : "-"}
                                         </td>
 
                                         <td className="px-6 py-5">
