@@ -48,11 +48,21 @@ namespace MyApp.Namespace
         }
 
         [HttpPatch("{id}")]
-        public async Task<IActionResult> Update(int id, UpdateMaintenanceItemDto dto)
+        public async Task<IActionResult> UpdateMaintenanceItem(int id, UpdateMaintenanceItemDto dto)
         {
             var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
 
             await _maintenanceItemService.UpdateAsync(id, dto, userId);
+
+            return NoContent();
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteMaintenanceItem(int id)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+            await _maintenanceItemService.DeleteAsync(id, userId);
 
             return NoContent();
         }
