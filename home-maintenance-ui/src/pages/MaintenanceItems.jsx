@@ -54,6 +54,17 @@ const MaintenanceItems = () => {
             </div>
         );
 
+    const handleDelete = async (id) => {
+        try {
+            await maintenanceService.deleteItem(id)
+            setItems(prev =>
+                prev.filter(item => item.id !== id)
+            );
+        } catch (error) {
+            console.error(error)
+        }
+    }
+
     return (
         <div className="p-8">
 
@@ -194,7 +205,7 @@ const MaintenanceItems = () => {
                                                     Edit
                                                 </button>
 
-                                                <button className="text-red-600 hover:text-red-800">
+                                                <button onClick={() => handleDelete(item.id)} className="text-red-600 hover:text-red-800">
                                                     Delete
                                                 </button>
 

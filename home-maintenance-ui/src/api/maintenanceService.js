@@ -7,6 +7,9 @@ const maintenanceService = {
     },
     async createItem(data) {
         await axios.post('/MaintenanceItem', data)
+    },
+    async deleteItem(id) {
+        await axios.delete(`/MaintenanceItem/${id}`)
     }
 };
 
