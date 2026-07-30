@@ -51,6 +51,11 @@ const Sidebar = () => {
                     <span>Settings</span>
                 </NavLink>
 
+                <NavLink to="/subscribe">
+                    <FiSettings />
+                    <span>Subscription</span>
+                </NavLink>
+
             </nav>
 
             <button className="logout" onClick={handleLogout}>
