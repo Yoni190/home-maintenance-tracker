@@ -46,5 +46,18 @@ namespace MyApp.Namespace
                 });
             }
         }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeleteCategory(int id)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+            await _categoriesService.DeleteAsync(id, userId);
+
+            return Ok(new
+            {
+                message = "Category deleted successfully."
+            });
+        }
     }
 }

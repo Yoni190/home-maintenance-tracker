@@ -35,4 +35,17 @@ public class CategoriesService : ICategoriesService
         _db.Categories.Add(category);
         await _db.SaveChangesAsync();
     }
+
+    public async Task DeleteAsync(int id, int userId)
+    {
+        var category = await _db.Categories.FirstOrDefaultAsync(c =>
+            c.UserId == userId &&
+            c.Id == id);
+
+        if(category == null)
+            throw new Exception("Category not found");
+
+        _db.Categories.Remove(category);
+        await _db.SaveChangesAsync();
+    }
 }
