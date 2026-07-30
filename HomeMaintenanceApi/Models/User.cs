@@ -8,4 +8,5 @@ public class User
     public ICollection<Category> Categories { get; set; } = new List<Category>();
 
     public ICollection<MaintenanceItem> MaintenanceItems { get; set; } = new List<MaintenanceItem>();
+    public ICollection<Subscription> Subscriptions { get; set; } = new List<Subscription>();
 }
