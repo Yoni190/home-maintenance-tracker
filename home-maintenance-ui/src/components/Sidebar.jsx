@@ -3,8 +3,10 @@ import {
     FiGrid,
     FiTool,
     FiSettings,
-    FiLogOut
+    FiLogOut,
+    FiCreditCard
 } from "react-icons/fi";
+
 
 import { NavLink, useNavigate } from "react-router-dom";
 
@@ -52,7 +54,7 @@ const Sidebar = () => {
                 </NavLink>
 
                 <NavLink to="/subscribe">
-                    <FiSettings />
+                    <FiCreditCard />
                     <span>Subscription</span>
                 </NavLink>
 
