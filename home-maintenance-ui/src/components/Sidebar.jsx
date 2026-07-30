@@ -6,11 +6,21 @@ import {
     FiLogOut
 } from "react-icons/fi";
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 import "./Sidebar.css";
+import { useAuth } from "../context/AuthContext";
+
 
 const Sidebar = () => {
+    const { logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = () => {
+        logout();
+        navigate("/login");
+    };
+
     return (
         <aside className="sidebar">
 
@@ -43,7 +53,7 @@ const Sidebar = () => {
 
             </nav>
 
-            <button className="logout">
+            <button className="logout" onClick={handleLogout}>
                 <FiLogOut />
                 Logout
             </button>

@@ -1,20 +1,22 @@
 import React, { useState } from 'react'
-import { login } from '../api/authService'
+import authService from '../api/authService'
 import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 const Login = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const navigate = useNavigate()
 
+    const { login } = useAuth()
+
     const handleLogin = async (e) => {
         e.preventDefault()
 
         try {
-            const response = await login({ email, password })
-            console.log(response)
+            const response = await authService.login({ email, password })
 
-            localStorage.setItem('token', response.token)
+            login(response.token)
             navigate('/')
         } catch (error) {
             console.error(error)
