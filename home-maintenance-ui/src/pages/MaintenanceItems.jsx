@@ -224,9 +224,9 @@ const MaintenanceItems = () => {
                                                     <FiCheck />
                                                 </button>
 
-                                                <button className="text-indigo-600 hover:text-indigo-800">
+                                                <Link to={`/maintenance-items/edit/${item.id}`} className="text-indigo-600 hover:text-indigo-800">
                                                     Edit
-                                                </button>
+                                                </Link>
 
                                                 <button
                                                     onClick={() => handleDelete(item.id)}
