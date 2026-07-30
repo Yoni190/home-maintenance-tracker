@@ -22,24 +22,33 @@ const MaintenanceItems = () => {
         }
     };
 
-    const getStatus = item => {
+    const getStatus = (item) => {
+
+        if (!item.lastCompleted || !item.nextDue) {
+            return {
+                text: "Never Completed",
+                color: "bg-blue-100 text-blue-700"
+            };
+        }
+
         const today = new Date();
         const due = new Date(item.nextDue);
 
-        if (due < today)
+        if (due < today) {
             return {
                 text: "Overdue",
                 color: "bg-red-100 text-red-700"
             };
+        }
 
-        const diff =
-            (due - today) / (1000 * 60 * 60 * 24);
+        const diff = (due - today) / (1000 * 60 * 60 * 24);
 
-        if (diff <= 7)
+        if (diff <= 7) {
             return {
                 text: "Due Soon",
                 color: "bg-yellow-100 text-yellow-700"
             };
+        }
 
         return {
             text: "Scheduled",
