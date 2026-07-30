@@ -11,6 +11,8 @@ import MainLayout from './layouts/MainLayout'
 import MaintenanceItems from './pages/MaintenanceItems'
 import Categories from './pages/Categories'
 import AddCategory from './pages/AddCategory'
+import AddMaintenanceItem from './pages/AddMaintenanceItem'
+
 
 
 
@@ -27,6 +29,7 @@ function App() {
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/categories/add" element={<AddCategory />} />
                 <Route path="/maintenance-items" element={<MaintenanceItems />} />
+                <Route path="/maintenance-items/add" element={<AddMaintenanceItem />} />
             </Route>
         </Route>
       </Routes>

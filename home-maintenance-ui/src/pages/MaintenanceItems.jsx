@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import maintenanceService from "../api/maintenanceService";
+import { Link } from "react-router-dom";
+
 
 const MaintenanceItems = () => {
     const [items, setItems] = useState([]);
@@ -67,9 +69,9 @@ const MaintenanceItems = () => {
                     </p>
                 </div>
 
-                <button className="bg-[#111827] hover:bg-[#1f2937] text-white px-5 py-3 rounded-lg">
+                <Link to={'/maintenance-items/add'} className="bg-[#111827] hover:bg-[#1f2937] text-white px-5 py-3 rounded-lg">
                     + New Item
-                </button>
+                </Link>
 
             </div>
 
