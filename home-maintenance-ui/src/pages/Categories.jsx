@@ -28,6 +28,18 @@ const Categories = () => {
         );
     }
 
+    const handleDelete = async (id) => {
+        try {
+            await categoryService.deleteCategory(id);
+
+            setCategories(prev =>
+                prev.filter(category => category.id !== id)
+            );
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
     return (
         <div className="p-8">
 
@@ -102,7 +114,7 @@ const Categories = () => {
                                             Edit
                                         </button>
 
-                                        <button className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition">
+                                        <button className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition cursor-pointer" onClick={() => handleDelete(category.id)}>
                                             Delete
                                         </button>
 
