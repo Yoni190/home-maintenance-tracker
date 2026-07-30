@@ -46,5 +46,15 @@ namespace MyApp.Namespace
                 });
             }
         }
+
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> Update(int id, UpdateMaintenanceItemDto dto)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+            await _maintenanceItemService.UpdateAsync(id, dto, userId);
+
+            return NoContent();
+        }
     }
 }

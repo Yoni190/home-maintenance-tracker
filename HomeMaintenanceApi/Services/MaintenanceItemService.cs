@@ -43,4 +43,28 @@ public class MaintenanceItemService : IMaintenanceItemService
         _db.MaintenanceItems.Add(maintenanceItem);
         await _db.SaveChangesAsync();
     }
+
+    public async Task UpdateAsync(int id, UpdateMaintenanceItemDto dto, int userId)
+    {
+        var item = await _db.MaintenanceItems
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+
+        if (item == null)
+            throw new Exception("Maintenance item not found.");
+
+        //TODO: DRY
+        if(dto.Title is not null)
+            item.Title = dto.Title;
+
+        if(dto.Description is not null)
+            item.Description = dto.Description;
+
+        if(dto.FrequencyDays.HasValue)
+            item.FrequencyDays = dto.FrequencyDays.Value;
+
+        if(dto.CategoryId.HasValue)
+            item.CategoryId = dto.CategoryId.Value;
+
+        await _db.SaveChangesAsync();
+    }
 }
