@@ -32,7 +32,7 @@ const Subscribe = () => {
                 currency: "SAR",
                 description: "Home Maintenance Premium",
                 publishable_api_key: import.meta.env.VITE_MOYASAR_PUBLIC_KEY,
-                callback_url: "http://localhost:5173/payment-success",
+                callback_url: "https://home-maintenance-tracker-ui.vercel.app/payment-success",
                 methods: ["creditcard"],
                 supported_networks: [
                     "mada",
