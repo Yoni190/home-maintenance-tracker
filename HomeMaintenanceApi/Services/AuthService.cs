@@ -83,7 +83,7 @@ public class AuthService : IAuthService
             audience: _configuration["Jwt:Audience"],
             claims: claims,
             expires: DateTime.UtcNow.AddMinutes(
-                Convert.ToDouble(_configuration["Jwt:ExpiryMinutes"])
+                Convert.ToDouble(_configuration["Jwt:ExpirationInMinutes"])
             ),
             signingCredentials: credentials
         );
