@@ -17,6 +17,13 @@ public class CategoriesService : ICategoriesService
                     .ToListAsync();
     }
 
+    public async Task<Category?> GetByIdAsync(int id, int userId)
+    {
+        return await _db.Categories
+            .AsNoTracking()
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+    }
+
     public async Task CreateAsync(CreateCategoryDto dto, int userId)
     {
         var categoryExists = await _db.Categories.AnyAsync(c => 

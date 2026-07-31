@@ -27,6 +27,19 @@ namespace MyApp.Namespace
             return Ok(categories);
         }
 
+        [HttpGet("{id}")]
+        public async Task<IActionResult>  GetById(int id)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            var category = await _categoriesService.GetByIdAsync(id, userId);
+
+            if(category == null)
+                return NotFound();
+
+            return Ok(category);
+        }
+
         [HttpPost]
         public async Task<IActionResult> CreateCategory(CreateCategoryDto dto)
         {
