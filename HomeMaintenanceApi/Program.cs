@@ -27,7 +27,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy(name: MyAllowSpecificOrigins,
                       policy  =>
                       {
-                          policy.WithOrigins("http://localhost:5173")
+                          policy.WithOrigins("https://home-maintenance-tracker-ui.vercel.app")
                                 .AllowAnyHeader()
                                 .AllowAnyMethod();
                       });
