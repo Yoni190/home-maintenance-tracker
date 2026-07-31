@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import authService from '../api/authService'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
 const Login = () => {
@@ -30,6 +30,8 @@ const Login = () => {
             <input type="password" name="password" id="password" value={password} onChange={(e) => setPassword(e.target.value)}/>
             <button>Log In</button>
         </form>
+
+        <p>Don't have an account? <Link to={'/register'} className='underline text-blue-500'>Register Here</Link></p>
     </div>
   )
 }

@@ -16,6 +16,7 @@ import EditMaintenance from './pages/EditMaintenance'
 import Settings from './pages/Settings'
 import Subscribe from './pages/Subscribe'
 import PaymentSuccess from './pages/PaymentSuccess'
+import Register from './pages/Register'
 
 
 
@@ -27,6 +28,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route element={<ProtectedRoute />}>
             <Route element={<MainLayout />}>
                 <Route path="/" element={<Dashboard />} />
