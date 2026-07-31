@@ -47,6 +47,16 @@ namespace MyApp.Namespace
             }
         }
 
+        [HttpPatch("{id}")]
+        public async Task<IActionResult> UpdateCategory(int id, UpdateCategoryDto dto)
+        {
+            var userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
+            await _categoriesService.UpdateAsync(id, dto, userId);
+
+            return NoContent();
+        }
+
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteCategory(int id)
         {

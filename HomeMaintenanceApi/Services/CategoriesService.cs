@@ -36,6 +36,20 @@ public class CategoriesService : ICategoriesService
         await _db.SaveChangesAsync();
     }
 
+    public async Task UpdateAsync(int id, UpdateCategoryDto dto, int userId)
+    {
+        var category = await _db.Categories
+            .FirstOrDefaultAsync(x => x.Id == id && x.UserId == userId);
+
+        if (category == null)
+            throw new Exception("Category not found.");
+
+        if(dto.Name is not null)
+            category.Name = dto.Name;
+
+        await _db.SaveChangesAsync();
+    }
+
     public async Task DeleteAsync(int id, int userId)
     {
         var category = await _db.Categories.FirstOrDefaultAsync(c =>
