@@ -2,11 +2,14 @@ import { useEffect, useState } from "react";
 import maintenanceService from "../api/maintenanceService";
 import { Link } from "react-router-dom";
 import { FiCheck } from "react-icons/fi";
+import subscriptionService from "../api/subscriptionService";
+
 
 
 const MaintenanceItems = () => {
     const [items, setItems] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [isSubscribed, setIsSubscribed] = useState(false);
 
     useEffect(() => {
         loadItems();
@@ -14,14 +17,21 @@ const MaintenanceItems = () => {
 
     const loadItems = async () => {
         try {
-            const data = await maintenanceService.getItems();
-            setItems(data);
+            const [itemsData, subscriptionData] = await Promise.all([
+                maintenanceService.getItems(),
+                subscriptionService.getStatus()
+            ]);
+
+            setItems(itemsData);
+            setIsSubscribed(subscriptionData.isSubscribed);
         } catch (err) {
             console.error(err);
         } finally {
             setLoading(false);
         }
     };
+    const canCreateItem =
+        isSubscribed || items.length < 3;
 
     const getStatus = (item) => {
 
@@ -100,11 +110,37 @@ const MaintenanceItems = () => {
                     <p className="text-gray-500 mt-1">
                         Manage recurring maintenance tasks.
                     </p>
+
+                    {
+                        !canCreateItem && (
+                            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
+                                <p className="text-sm text-amber-800">
+                                    You've reached the free limit of <strong>3 maintenance items</strong>.
+                                    Upgrade to Premium to create unlimited maintenance items.
+                                </p>
+                            </div>
+                        )
+                    }
                 </div>
 
-                <Link to={'/maintenance-items/add'} className="bg-[#111827] hover:bg-[#1f2937] text-white px-5 py-3 rounded-lg">
-                    + New Item
-                </Link>
+                {
+                    canCreateItem ? (
+                        <Link
+                            to="/maintenance-items/add"
+                            className="bg-[#111827] hover:bg-[#1f2937] text-white px-5 py-3 rounded-lg transition"
+                        >
+                            + New Item
+                        </Link>
+                    ) : (
+                        <button
+                            disabled
+                            className="bg-gray-300 text-gray-500 px-5 py-3 rounded-lg cursor-not-allowed"
+                            title="Upgrade to Premium to create more maintenance items."
+                        >
+                            + New Item
+                        </button>
+                    )
+                }
 
             </div>
 
