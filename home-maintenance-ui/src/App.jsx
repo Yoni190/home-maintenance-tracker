@@ -17,6 +17,7 @@ import Settings from './pages/Settings'
 import Subscribe from './pages/Subscribe'
 import PaymentSuccess from './pages/PaymentSuccess'
 import Register from './pages/Register'
+import EditCategory from './pages/EditCategory'
 
 
 
@@ -34,6 +35,7 @@ function App() {
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/categories" element={<Categories />} />
                 <Route path="/categories/add" element={<AddCategory />} />
+                <Route path='/categories/edit/:id' element={<EditCategory />} />
                 <Route path="/maintenance-items" element={<MaintenanceItems />} />
                 <Route path="/maintenance-items/add" element={<AddMaintenanceItem />} />
                 <Route path="/maintenance-items/edit/:id" element={<EditMaintenance />} />

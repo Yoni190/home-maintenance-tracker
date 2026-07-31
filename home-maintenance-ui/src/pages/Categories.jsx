@@ -114,9 +114,9 @@ const Categories = () => {
 
                                     <div className="mt-6 flex justify-end gap-3">
 
-                                        <button className="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition">
+                                        <Link to={`/categories/edit/${category.id}`} className="px-4 py-2 rounded-lg border border-gray-300 hover:bg-gray-100 transition">
                                             Edit
-                                        </button>
+                                        </Link>
 
                                         <button className="px-4 py-2 rounded-lg bg-red-500 hover:bg-red-600 text-white transition cursor-pointer" onClick={() => handleDelete(category.id)}>
                                             Delete
