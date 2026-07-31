@@ -33,6 +33,20 @@ public class CategoriesService : ICategoriesService
         if(categoryExists)
             throw new Exception("Category already exists");
 
+        var hasActiveSubscription = await _db.Subscriptions.AnyAsync(s =>
+            s.UserId == userId &&
+            s.IsActive &&
+            s.ExpiresAt > DateTime.UtcNow);
+
+        if(!hasActiveSubscription)
+        {
+            var categoryCount = await _db.Categories.CountAsync(c =>
+                c.UserId == userId);
+
+            if (categoryCount >= 3)
+                throw new Exception("Free accounts can only create up to 3 categories. Upgrade to premium");
+        }
+
         var category = new Category
         {
             Name = dto.Name,
