@@ -47,6 +47,19 @@ public class MaintenanceItemService : IMaintenanceItemService
         if(category == null)
             throw new System.Exception("Category not found.");
 
+        var hasActiveSubscription = await _db.Subscriptions.AnyAsync(s =>
+            s.UserId == userId &&
+            s.IsActive &&
+            s.ExpiresAt > DateTime.UtcNow);
+
+        if(!hasActiveSubscription)
+        {
+            var itemCount = await _db.MaintenanceItems.CountAsync(item =>
+                item.UserId == userId);
+
+            if(itemCount >= 3)
+                throw new Exception("Free accounts can only create up to 3 maintenance items. Upgrade to premium.");
+        }
         var maintenanceItem = new MaintenanceItem
         {
             Title = dto.Title,
