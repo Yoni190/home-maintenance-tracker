@@ -1,25 +1,36 @@
 import { useEffect, useState } from "react";
 import categoryService from "../api/categoryService";
 import { Link } from "react-router-dom";
+import subscriptionService from "../api/subscriptionService";
+
 
 const Categories = () => {
     const [categories, setCategories] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [isSubscribed, setIsSubscribed] = useState(false);
 
     useEffect(() => {
-        loadCategories();
+        loadData();
     }, []);
 
-    const loadCategories = async () => {
+    const loadData = async () => {
         try {
-            const data = await categoryService.getCategories();
-            setCategories(data);
+            const [categoryData, subscriptionData] = await Promise.all([
+                categoryService.getCategories(),
+                subscriptionService.getStatus()
+            ]);
+
+            setCategories(categoryData);
+            setIsSubscribed(subscriptionData.isSubscribed);
         } catch (err) {
             console.error(err);
         } finally {
             setLoading(false);
         }
     };
+
+    const canCreateCategory =
+        isSubscribed || categories.length < 3;
 
     if (loading) {
         return (
@@ -54,14 +65,33 @@ const Categories = () => {
                     <p className="text-gray-500 mt-1">
                         Organize your maintenance items into categories.
                     </p>
+
+                    {!canCreateCategory && (
+                        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3">
+                            <p className="text-sm text-amber-800">
+                                You've reached the free limit of <strong>3 categories</strong>.
+                                Upgrade to Premium to create unlimited categories.
+                            </p>
+                        </div>
+                    )}
                 </div>
 
-                <Link
-                    to="/categories/add"
-                    className="bg-[#111827] hover:bg-[#1f2937] text-white px-5 py-2 rounded-lg transition"
-                >
-                    + New Category
-                </Link>
+                {canCreateCategory ? (
+                    <Link
+                        to="/categories/add"
+                        className="bg-[#111827] hover:bg-[#1f2937] text-white px-5 py-2 rounded-lg transition"
+                    >
+                        + New Category
+                    </Link>
+                ) : (
+                    <button
+                        disabled
+                        className="bg-gray-300 text-gray-500 px-5 py-2 rounded-lg cursor-not-allowed"
+                        title="Upgrade to Premium to create more categories"
+                    >
+                        + New Category
+                    </button>
+                )}
 
             </div>
 
