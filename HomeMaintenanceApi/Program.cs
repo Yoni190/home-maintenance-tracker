@@ -81,6 +81,13 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+var port = Environment.GetEnvironmentVariable("PORT");
+
+if (!string.IsNullOrEmpty(port))
+{
+    app.Urls.Add($"http://*:{port}");
+}
+
 app.UseHttpsRedirection();
 
 app.UseCors(MyAllowSpecificOrigins);
