@@ -11,6 +11,7 @@ const Register = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false)
+    const [error, setError] = useState('')
 
     const navigate = useNavigate();
 
@@ -18,6 +19,7 @@ const Register = () => {
         e.preventDefault();
 
         setLoading(true)
+        setError('')
 
         try {
             await authService.register({
@@ -29,7 +31,7 @@ const Register = () => {
 
             navigate("/login");
         } catch (error) {
-            console.error(error);
+            setError( error.response?.data?.message || "Something went wrong. Please try again." );
         } finally {
             setLoading(false)
         }
@@ -60,6 +62,7 @@ const Register = () => {
 
                         </div>
 
+                        {error && ( <div className="mb-5 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700"> {error} </div> )}
                         <form
                             onSubmit={handleRegister}
                             className="space-y-5"
