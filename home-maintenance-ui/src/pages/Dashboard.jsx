@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import dashboardService from "../api/dashboardService";
-
 import "./Dashboard.css";
+import PageTitle from "../components/PageTitle";
 
 const Dashboard = () => {
     const [dashboard, setDashboard] = useState(null);
@@ -26,83 +26,86 @@ const Dashboard = () => {
         return <h2>Loading...</h2>;
 
     return (
-        <div className="dashboard">
+        <>
+            <PageTitle title="Home" />
+            <div className="dashboard">
 
-            <h1>Dashboard</h1>
+                <h1>Dashboard</h1>
 
-            <div className="summary-cards">
+                <div className="summary-cards">
 
-                <div className="card">
-                    <h3>Total Items</h3>
-                    <span>{dashboard.summary.totalItems}</span>
+                    <div className="card">
+                        <h3>Total Items</h3>
+                        <span>{dashboard.summary.totalItems}</span>
+                    </div>
+
+                    <div className="card overdue">
+                        <h3>Overdue</h3>
+                        <span>{dashboard.summary.overdueItems}</span>
+                    </div>
+
+                    <div className="card today">
+                        <h3>Due Today</h3>
+                        <span>{dashboard.summary.dueToday}</span>
+                    </div>
+
+                    <div className="card week">
+                        <h3>Due This Week</h3>
+                        <span>{dashboard.summary.dueThisWeek}</span>
+                    </div>
+
                 </div>
 
-                <div className="card overdue">
-                    <h3>Overdue</h3>
-                    <span>{dashboard.summary.overdueItems}</span>
-                </div>
+                <div className="dashboard-sections">
 
-                <div className="card today">
-                    <h3>Due Today</h3>
-                    <span>{dashboard.summary.dueToday}</span>
-                </div>
+                    <section className="panel">
 
-                <div className="card week">
-                    <h3>Due This Week</h3>
-                    <span>{dashboard.summary.dueThisWeek}</span>
-                </div>
+                        <h2>Upcoming Maintenance</h2>
 
-            </div>
+                        {
+                            dashboard.upcoming.length === 0
+                                ? <p>No upcoming maintenance.</p>
+                                : dashboard.upcoming.map(item => (
+                                    <div className="maintenance-item" key={item.id}>
 
-            <div className="dashboard-sections">
+                                        <div>
+                                            <h3>{item.title}</h3>
 
-                <section className="panel">
+                                            <small>
+                                                Due on {new Date(item.nextDue).toLocaleDateString()}
+                                            </small>
+                                        </div>
 
-                    <h2>Upcoming Maintenance</h2>
+                                        <span className="badge">
+                                            {item.daysRemaining} days
+                                        </span>
 
-                    {
-                        dashboard.upcoming.length === 0
-                            ? <p>No upcoming maintenance.</p>
-                            : dashboard.upcoming.map(item => (
-                                <div className="maintenance-item" key={item.id}>
-
-                                    <div>
-                                        <h3>{item.title}</h3>
-
-                                        <small>
-                                            Due on {new Date(item.nextDue).toLocaleDateString()}
-                                        </small>
                                     </div>
+                                ))
+                        }
 
-                                    <span className="badge">
-                                        {item.daysRemaining} days
-                                    </span>
+                    </section>
 
-                                </div>
-                            ))
-                    }
+                    <section className="panel">
 
-                </section>
+                        <h2>Overdue</h2>
 
-                <section className="panel">
+                        {
+                            dashboard.overdue.length === 0
+                                ? <p>🎉 Nothing is overdue.</p>
+                                : dashboard.overdue.map(item => (
+                                    <div className="maintenance-item" key={item.id}>
+                                        <h3>{item.title}</h3>
+                                    </div>
+                                ))
+                        }
 
-                    <h2>Overdue</h2>
+                    </section>
 
-                    {
-                        dashboard.overdue.length === 0
-                            ? <p>🎉 Nothing is overdue.</p>
-                            : dashboard.overdue.map(item => (
-                                <div className="maintenance-item" key={item.id}>
-                                    <h3>{item.title}</h3>
-                                </div>
-                            ))
-                    }
-
-                </section>
+                </div>
 
             </div>
-
-        </div>
+        </>
     );
 };
 

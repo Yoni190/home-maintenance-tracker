@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useEffect } from "react";
 import subscriptionService from '../api/subscriptionService';
+import PageTitle from '../components/PageTitle';
 
 
 
@@ -78,35 +79,38 @@ const Subscribe = () => {
             );
         }
     return (
-        <div className="max-w-xl mx-auto mt-10">
+        <>
+            <PageTitle title="Subscribe" />
+            <div className="max-w-xl mx-auto mt-10">
 
-            <div className="bg-white rounded-2xl shadow-lg p-8">
+                <div className="bg-white rounded-2xl shadow-lg p-8">
 
-                <h1 className="text-3xl font-bold">
-                    Upgrade to Premium
-                </h1>
+                    <h1 className="text-3xl font-bold">
+                        Upgrade to Premium
+                    </h1>
 
-                <p className="text-gray-500 mt-3">
-                    Unlimited maintenance items and future premium features.
-                </p>
+                    <p className="text-gray-500 mt-3">
+                        Unlimited maintenance items and future premium features.
+                    </p>
 
-                <div className="mt-8">
+                    <div className="mt-8">
 
-                    <div className="text-5xl font-bold">
-                        SAR 29
+                        <div className="text-5xl font-bold">
+                            SAR 29
+                        </div>
+
+                        <div className="text-gray-500">
+                            Monthly Subscription
+                        </div>
+
                     </div>
 
-                    <div className="text-gray-500">
-                        Monthly Subscription
-                    </div>
+                    <div className="mysr-form mt-10"></div>
 
                 </div>
 
-                <div className="mysr-form mt-10"></div>
-
             </div>
-
-        </div>
+        </>
     );
 };
 
