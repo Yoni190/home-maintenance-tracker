@@ -1,17 +1,22 @@
 import React, { useState } from "react";
 import authService from "../api/authService";
 import { Link, useNavigate } from "react-router-dom";
+import LoadingSpinner from "../components/LoadingSpinner";
+
 
 const Register = () => {
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false)
 
     const navigate = useNavigate();
 
     const handleRegister = async (e) => {
         e.preventDefault();
+
+        setLoading(true)
 
         try {
             await authService.register({
@@ -24,6 +29,8 @@ const Register = () => {
             navigate("/login");
         } catch (error) {
             console.error(error);
+        } finally {
+            setLoading(false)
         }
     };
 
@@ -131,12 +138,7 @@ const Register = () => {
 
                         </div>
 
-                        <button
-                            type="submit"
-                            className="w-full rounded-lg bg-gray-900 py-3 font-medium text-white transition hover:bg-gray-800 cursor-pointer"
-                        >
-                            Create Account
-                        </button>
+                        <button type="submit" disabled={loading} className="w-full rounded-lg bg-gray-900 py-3 font-medium text-white transition hover:bg-gray-800 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" > {loading ? ( <LoadingSpinner /> ) : ( "Create Account" )} </button>
 
                     </form>
 
