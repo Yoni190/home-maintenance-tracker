@@ -2,16 +2,21 @@ import React, { useState } from "react";
 import authService from "../api/authService";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import LoadingSpinner from "../components/LoadingSpinner";
+
 
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false)
     const navigate = useNavigate();
 
     const { login } = useAuth();
 
     const handleLogin = async (e) => {
         e.preventDefault();
+
+        setLoading(true);
 
         try {
             const response = await authService.login({
@@ -23,6 +28,8 @@ const Login = () => {
             navigate("/");
         } catch (error) {
             console.error(error);
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -99,12 +106,17 @@ const Login = () => {
 
                         </div>
 
-                        <button
-                            type="submit"
-                            className="w-full rounded-lg bg-gray-900 py-3 font-medium text-white transition hover:bg-gray-800 cursor-pointer"
-                        >
-                            Sign In
-                        </button>
+                            <button
+                                type="submit"
+                                disabled={loading}
+                                className="w-full rounded-lg bg-gray-900 py-3 font-medium text-white transition hover:bg-gray-800 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {loading ? (
+                                    <LoadingSpinner />
+                                ) : (
+                                    "Sign In"
+                                )}
+                            </button>
 
                     </form>
 
