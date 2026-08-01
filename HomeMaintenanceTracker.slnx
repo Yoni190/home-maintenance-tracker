@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/HomeMaintenanceApi/">
+    <Project Path="HomeMaintenanceApi/HomeMaintenanceTrackerAPI.Tests/HomeMaintenanceTrackerAPI.Tests.csproj" />
+  </Folder>
+  <Project Path="HomeMaintenanceApi/HomeMaintenanceApi.csproj" />
+</Solution>
