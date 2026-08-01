@@ -135,6 +135,7 @@ const Register = () => {
                                     onChange={(e) => setPassword(e.target.value)}
                                     placeholder="Create a secure password"
                                     required
+                                    minLength={8}
                                     className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none transition focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10"
                                 />
 
