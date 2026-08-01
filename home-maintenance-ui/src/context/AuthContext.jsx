@@ -20,11 +20,17 @@ export const AuthProvider = ({ children }) => {
     }, [])
     
     const login = (token) => {
-        localStorage.setItem('token', token)
+        try {
+            localStorage.setItem("token", token);
 
-        const decoded = jwtDecode(token)
+            const decoded = jwtDecode(token);
 
-        setUser(decoded)
+            setUser(decoded);
+        } catch (error) {
+            console.error("Invalid token:", error);
+            localStorage.removeItem("token");
+            setUser(null);
+        }
     }
 
     const logout = () => {
