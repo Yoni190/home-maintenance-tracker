@@ -139,6 +139,7 @@ const Login = () => {
                 <p className="mt-6 text-center text-sm text-gray-500">
                     Home Maintenance Tracker
                 </p>
+                <a href="https://www.flaticon.com/free-icons/home-repair" title="home repair icons" className="block text-center">Home repair icons created by Magnific - Flaticon</a>
 
             </div>
 
