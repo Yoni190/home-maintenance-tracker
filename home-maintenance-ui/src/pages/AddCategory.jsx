@@ -11,6 +11,7 @@ const AddCategory = () => {
         name: "",
         description: ""
     });
+    const [error, setError] = useState('')
 
     const [loading, setLoading] = useState(false);
 
@@ -26,12 +27,13 @@ const AddCategory = () => {
 
         try {
             setLoading(true);
+            setError('')
 
             await categoryService.createCategory(form);
 
             navigate("/categories");
         } catch (err) {
-            console.error(err);
+            setError( error.response?.data?.message || "Something went wrong. Please try again." );
         } finally {
             setLoading(false);
         }
@@ -54,6 +56,7 @@ const AddCategory = () => {
 
                 </div>
 
+                {error && ( <div className="mb-5 rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700"> {error} </div> )}
                 <div className="bg-white rounded-2xl shadow-lg border border-gray-100 p-8">
 
                     <form
